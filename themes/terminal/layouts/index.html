@@ -2,6 +2,7 @@
 
 <!-- HERO SECTION -->
 <section class="hero-section">
+{{ partial "theme-toggle.html" . }}
 <div class="hero-neofetch" id="neofetch-container">
   <pre id="neofetch-output"></pre>
 </div>
@@ -29,6 +30,23 @@
     </div>
   </div>
 </section>
+<script>
+  (function () {
+    var out = document.getElementById('neofetch-output');
+    if (!out) return;
+    function paint(el) {
+      if (el.nodeType !== 1 || !el.classList.contains('debian-art') || el.dataset.painted) return;
+      el.dataset.painted = '1';
+      if (el.textContent.indexOf('$') !== -1) {
+        el.innerHTML = el.textContent.replace(/\$/g, '<span class="debian-red">$</span>');
+      }
+    }
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) { m.addedNodes.forEach(paint); });
+    }).observe(out, { childList: true, subtree: true });
+    out.querySelectorAll('.debian-art').forEach(paint);
+  })();
+</script>
 
 <!-- ПОСЛЕДНИЕ ПОСТЫ -->
 <section class="latest-posts">

@@ -128,6 +128,7 @@ a:hover { border-bottom-color: var(--fg); }
   display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem;
   border-radius: var(--radius); color: var(--fg-muted); font-family: var(--font-mono);
   font-size: 0.9rem; transition: all var(--transition); border-left: 2px solid transparent;
+  border-bottom: none;
 }
 .sidebar-menu a:hover { background: var(--bg-card); color: var(--fg); border-left-color: var(--fg); }
 .sidebar-menu a.active { background: var(--bg-card); color: var(--fg); border-left-color: var(--fg); font-weight: 600; }
@@ -142,7 +143,6 @@ a:hover { border-bottom-color: var(--fg); }
 .sidebar-status .row { display: flex; justify-content: space-between; }
 .sidebar-status .value { color: var(--fg); font-weight: 600; }
 .theme-toggle {
-  position: fixed; top: 1rem; right: 1.5rem; z-index: 60;
   display: flex; align-items: center; justify-content: center;
   width: 2.4rem; height: 2.4rem; padding: 0;
   background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
@@ -158,13 +158,16 @@ a:hover { border-bottom-color: var(--fg); }
 
 /* ============ BREADCRUMBS ============ */
 .breadcrumbs {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem;
   font-family: var(--font-mono); font-size: 0.85rem; margin-bottom: 1.5rem; color: var(--fg-subtle);
   padding: 0.6rem 0.9rem; background: var(--bg-sidebar); border-radius: var(--radius); border: 1px solid var(--border);
 }
 .breadcrumbs .prompt { color: var(--fg); font-weight: 600; }
-.breadcrumbs .command { color: var(--accent); font-weight: 600; margin-right: 0.25rem; }
+.breadcrumbs .command { color: var(--accent); font-weight: 600; }
 .breadcrumbs .path { color: var(--fg-muted); }
 .breadcrumbs a { color: inherit; border-bottom: none; }
+.breadcrumbs .theme-toggle { width: 1.8rem; height: 1.8rem; margin-left: auto; flex-shrink: 0; }
+.breadcrumbs .theme-toggle svg { width: 14px; height: 14px; }
 
 /* ============ POST HEADER & CONTENT ============ */
 .post-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
@@ -218,7 +221,12 @@ a:hover { border-bottom-color: var(--fg); }
   font-family: var(--font-mono); background: var(--bg-card); padding: 0.15rem 0.4rem;
   border-radius: 2px; font-size: 0.9em; color: var(--fg);
 }
-.post-content img { max-width: 100%; border-radius: var(--radius); margin: 1.5rem 0; border: 1px solid var(--border); }
+.post-content img { max-width: 100%; border-radius: var(--radius); margin: 1.5rem 0; border: 1px solid var(--border); filter: grayscale(100%); transition: filter 0.3s ease; }
+.post-content img:hover { filter: grayscale(0%); }
+/* На тач-устройствах hover нет — показываем цвет сразу */
+@media (hover: none) {
+  .post-content img { filter: none; }
+}
 .post-content figure { margin: 1.5rem 0; }
 .post-content figure img { margin: 0; }
 .post-content figcaption { font-family: var(--font-mono); font-size: 0.8rem; color: var(--fg-subtle); text-align: center; margin-top: 0.5rem; }
@@ -276,15 +284,16 @@ a:hover { border-bottom-color: var(--fg); }
 .copy-btn:hover { border-color: var(--fg); color: var(--fg); background: var(--bg); }
 .copy-btn.copied { color: var(--green); border-color: var(--green); }
 
-/* Подсветка синтаксиса Chroma (pygmentsUseClasses: true); цвета — токены, работают в обеих темах */
+/* Подсветка синтаксиса Chroma: монохром (оттенки серого + начертание), цвет только для ошибок и diff */
 .chroma { background: transparent; }
 .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: var(--fg); font-weight: 600; }
 .chroma .nf, .chroma .nc, .chroma .nn { color: var(--fg); font-weight: 600; }
-.chroma .na, .chroma .nv, .chroma .no, .chroma .nt, .chroma .nb { color: var(--fg); }
-.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: var(--green); }
-.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo { color: var(--yellow); }
+.chroma .na, .chroma .nv, .chroma .nt, .chroma .nb { color: var(--fg); }
+.chroma .no { color: var(--fg-muted); }
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: var(--fg-muted); font-style: italic; }
+.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo { color: var(--fg-muted); }
 .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: var(--fg-subtle); font-style: italic; }
-.chroma .o, .chroma .ow, .chroma .p { color: var(--fg-muted); }
+.chroma .o, .chroma .ow, .chroma .p { color: var(--fg-subtle); }
 .chroma .err, .chroma .gd { color: var(--red); }
 .chroma .gi { color: var(--green); }
 .chroma .gh, .chroma .gu { color: var(--fg); font-weight: 600; }
@@ -387,24 +396,6 @@ a:hover { border-bottom-color: var(--fg); }
 .archive-title { font-family: var(--font-sans); font-size: 1rem; color: var(--fg); font-weight: 500; text-decoration: none; }
 .archive-title:hover { text-decoration: underline; color: var(--fg); }
 
-/* ============ USES PAGE ============ */
-.uses-config {
-  font-family: var(--font-mono); font-size: 0.95rem; line-height: 1.8; color: var(--fg-muted);
-  background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 2rem; max-width: 800px;
-}
-.uses-config h2 {
-  font-family: var(--font-mono); font-size: 1.1rem; color: var(--fg);
-  margin: 1.5rem 0 1rem 0; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--border);
-}
-.uses-config h2:first-child { margin-top: 0; }
-.uses-config h2::before { content: '['; color: var(--fg-subtle); }
-.uses-config h2::after { content: ']'; color: var(--fg-subtle); }
-.uses-config ul { list-style: none; padding: 0; margin: 0; }
-.uses-config li { padding: 0.4rem 0; display: flex; align-items: baseline; }
-.uses-config li::before { content: '  •'; color: var(--fg-subtle); margin-right: 0.75rem; }
-.uses-config li strong { color: var(--fg); font-weight: 600; min-width: 180px; display: inline-block; }
-
 /* ============ ABOUT PAGE (CLEANED) ============ */
 .about-page-wide { max-width: 1100px !important; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
 
@@ -474,10 +465,12 @@ a:hover { border-bottom-color: var(--fg); }
 
 /* ============ HERO SECTION ============ */
 .hero-section {
+  position: relative;
   display: grid; grid-template-columns: 380px 1fr; gap: 3rem; align-items: center;
   margin-bottom: 3rem; background: var(--bg); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 2.5rem;
 }
+.hero-section .theme-toggle { position: absolute; top: 0.75rem; right: 0.75rem; }
 .hero-neofetch {
   background: transparent; border: none; border-radius: var(--radius); padding: 0;
   font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.2;
@@ -485,6 +478,7 @@ a:hover { border-bottom-color: var(--fg); }
 }
 #neofetch-output { margin: 0; display: inline-block; }
 .debian-art { color: var(--fg); font-weight: bold; }
+.debian-art .debian-red { color: var(--red); }
 
 .hero-content { display: flex; flex-direction: column; gap: 1rem; }
 .hero-name { font-family: var(--font-mono); font-size: 2.5rem; color: var(--fg); margin: 0; line-height: 1; }
@@ -499,6 +493,11 @@ a:hover { border-bottom-color: var(--fg); }
 }
 .social-link:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); transform: translateY(-2px); }
 .social-link svg { width: 18px; height: 18px; }
+
+/* ============ NOW PAGE ============ */
+.now-page { border-left: 3px solid var(--fg); padding-left: 1.5rem; }
+.now-page > p:first-child { font-family: var(--font-mono); font-size: 0.85rem; color: var(--fg-subtle); margin-bottom: 1.5rem; }
+.now-page > p:last-child { font-style: italic; color: var(--fg-muted); font-size: 0.95rem; margin-top: 1.5rem; }
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 1200px) {
@@ -532,10 +531,7 @@ a:hover { border-bottom-color: var(--fg); }
 
   .about-stack-col { position: static; }
   .about-photo-col img { aspect-ratio: auto; }
-  
-  .uses-config li { flex-direction: column; gap: 0.2rem; }
-  .uses-config li strong { min-width: auto; }
-}
+  }
 
 /* ============ ACCESSIBILITY ============ */
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }

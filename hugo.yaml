@@ -21,24 +21,21 @@ params:
 
 menu:
   main:
-    - name: "~/posts"
+    - name: "~/посты"
       url: /posts/
       weight: 1
-    - name: "~/archive"
+    - name: "~/архив"
       url: /archive/
       weight: 2
-    - name: "~/uses"
-      url: /uses/
-      weight: 3
-    - name: "~/now"
+    - name: "~/сейчас занимаюсь"
       url: /now/
-      weight: 4
-    - name: "~/obo-mne"
+      weight: 3
+    - name: "~/обо мне"
       url: /obo-mne/
-      weight: 5
-    - name: "~/changelog"
+      weight: 4
+    - name: "~/журнал изменений"
       url: /changelog/
-      weight: 6
+      weight: 5
 
 outputs:
   home:

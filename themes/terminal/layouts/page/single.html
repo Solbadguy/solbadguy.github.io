@@ -4,7 +4,7 @@
     <header class="post-header">
       <h1 class="post-title">{{ .Title }}</h1>
     </header>
-    <div class="post-content">
+    <div class="post-content{{ if eq .RelPermalink "/now/" }} now-page{{ end }}">
       {{ .Content }}
     </div>
   </article>
