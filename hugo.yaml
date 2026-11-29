@@ -41,6 +41,7 @@ outputs:
   home:
     - HTML
     - JSON
+    - RSS
 
 outputFormats:
   JSON:

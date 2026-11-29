@@ -79,10 +79,11 @@ a:hover { border-bottom-color: var(--fg); }
   grid-template-columns: 340px 1fr;
   min-height: 100vh;
 }
-.main-content { padding: 2.5rem 3rem; max-width: 100%; overflow-x: hidden; }
+.main-content { padding: 2.5rem 3rem; max-width: 100%; overflow-x: hidden; display: flex; flex-direction: column; }
 .reading-progress { position: fixed; top: 0; left: 340px; right: 0; height: 2px; background: var(--bg-card); z-index: 50; }
 .reading-progress-bar { height: 100%; background: var(--fg); width: 0%; transition: width 100ms linear; }
-.content-container { max-width: 1000px; margin: 0 auto; animation: fadeIn 0.4s ease-out; }
+.content-container { max-width: 1000px; margin: 0 auto; animation: fadeIn 0.4s ease-out; flex: 1; display: flex; flex-direction: column; width: 100%; }
+.content-container > :has(+ .site-footer) { margin-bottom: 3rem; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ============ SIDEBAR ============ */
@@ -142,6 +143,12 @@ a:hover { border-bottom-color: var(--fg); }
 }
 .sidebar-status .row { display: flex; justify-content: space-between; }
 .sidebar-status .value { color: var(--fg); font-weight: 600; }
+.sidebar-status .hotkeys-hint { background: none; border: none; padding: 0; cursor: pointer; font: inherit; }
+.sidebar-status .hotkeys-hint kbd {
+  font-family: var(--font-mono); font-size: 0.8em; color: var(--fg); background: var(--bg-card);
+  border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 2px; padding: 0 0.35rem;
+}
+.sidebar-status .hotkeys-hint:hover kbd { background: var(--bg-hover); }
 .theme-toggle {
   display: flex; align-items: center; justify-content: center;
   width: 2.4rem; height: 2.4rem; padding: 0;
@@ -493,6 +500,16 @@ a:hover { border-bottom-color: var(--fg); }
 }
 .social-link:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); transform: translateY(-2px); }
 .social-link svg { width: 18px; height: 18px; }
+
+/* ============ FOOTER ============ */
+.site-footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem;
+  margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 0.8rem; color: var(--fg-subtle);
+}
+.site-footer a { color: var(--fg-muted); border-bottom: none; }
+.site-footer a:hover { color: var(--fg); }
+.site-footer .sep { opacity: 0.6; }
 
 /* ============ NOW PAGE ============ */
 .now-page { border-left: 3px solid var(--fg); padding-left: 1.5rem; }

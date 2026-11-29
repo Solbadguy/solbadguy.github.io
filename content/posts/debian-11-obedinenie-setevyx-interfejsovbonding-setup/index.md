@@ -1,5 +1,5 @@
 ---
-title: "Debian 11 - объединение сетевых интерфейсов\bonding setup"
+title: "Debian 11 - объединение сетевых интерфейсов (bonding setup)"
 date: 2022-11-25
 categories: 
   - "unix"

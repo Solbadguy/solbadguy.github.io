@@ -27,12 +27,17 @@
 
   <script>
     (function () {
-      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+      function autoDark() { var h = new Date().getHours(); return h >= 20 || h < 8; }
+      var dark;
+      try { var s = localStorage.getItem('theme'); dark = s ? s === 'dark' : autoDark(); }
+      catch (e) { dark = autoDark(); }
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
     })();
   </script>
 
   {{ $css := resources.Get "css/style.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  {{ if hugo.IsProduction }}{{ partial "analytics.html" . }}{{ end }}
   {{ hugo.Generator }}
 </head>

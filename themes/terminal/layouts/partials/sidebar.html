@@ -36,5 +36,15 @@
     <span>engine</span>
     <a href="https://gohugo.io/" target="_blank" rel="noopener" class="value hugo-link">hugo</a>
   </div>
+    <div class="row"><span>hotkeys</span><button type="button" class="value hotkeys-hint" id="hotkeys-hint" title="Горячие клавиши"><kbd>?</kbd></button></div>
   </div>
 </aside>
+<script>
+  (function () {
+    var b = document.getElementById('hotkeys-hint');
+    if (b) b.addEventListener('click', function () {
+      var o = document.getElementById('help-overlay');
+      if (o) o.classList.toggle('active');
+    });
+  })();
+</script>

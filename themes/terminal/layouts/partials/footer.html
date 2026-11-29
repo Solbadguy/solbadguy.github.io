@@ -1,0 +1,7 @@
+<footer class="site-footer">
+  <span>© {{ range first 1 .Site.RegularPages.ByDate.Reverse }}{{ .Date.Format "2006" }}{{ end }} {{ .Site.Params.author }}</span>
+  <span class="sep">·</span>
+  <a href="/privacy/">privacy</a>
+  <span class="sep">·</span>
+  <a href="/index.xml">rss</a>
+</footer>
