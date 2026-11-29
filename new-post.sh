@@ -34,6 +34,7 @@ if [[ -e "$dir" ]]; then
 fi
 
 mkdir -p "$dir"
+mkdir -p "$dir/images"
 
 yaml_title=${title//\\/\\\\}
 yaml_title=${yaml_title//\"/\\\"}
@@ -41,6 +42,7 @@ yaml_title=${yaml_title//\"/\\\"}
 {
   printf -- '---\ntitle: "%s"\ndate: %s\nsummary: ""\ncategories: []\ntags: []\ndraft: false\n---\n' \
     "$yaml_title" "$(date +%FT%T%:z)"
+  printf '\n![%s](images/cover.jpg)\n' "$title"
   cat <<'EOF'
 
 Краткий анонс статьи (виден в списке).
