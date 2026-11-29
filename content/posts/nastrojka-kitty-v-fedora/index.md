@@ -1,7 +1,7 @@
 ---
 title: "Переход с Yakuake на Kitty в KDE Plasma (Wayland)"
 date: 2026-11-29T05:26:36+03:00
-summary: ""
+summary: "Переход с Yakuake на Kitty"
 categories: [linux]
 tags: ["linux", "kitty", "kde", "wayland", "zsh", "workflow"]
 draft: false
