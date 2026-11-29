@@ -1,2 +1,7 @@
 public/
 .hugo_build.lock
+.qwenignore
+.qwen/
+QWEN.md
+archetypes/
+.hugo-check/

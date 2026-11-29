@@ -54,7 +54,8 @@ EOF
 echo "Создано: $dir/index.md"
 echo "URL:     /posts/$slug/"
 
-"${EDITOR:-vi}" "$dir/index.md"
+#"${EDITOR:-nano}" "$dir/index.md"
+/usr/bin/nano "$dir/index.md"
 
 read -r -p "Закоммитить и запушить в main? [y/N] " answer
 if [[ "$answer" =~ ^[YyДд]$ ]]; then
