@@ -13,3 +13,12 @@
     </div>
   </div>
 </div>
+<script>
+  (function () {
+    var overlay = document.getElementById('search-overlay');
+    var input = document.getElementById('search-input');
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { overlay.classList.remove('active'); input.blur(); }
+    });
+  })();
+</script>

@@ -2,6 +2,10 @@
 <html lang="ru">
 {{ partial "head.html" . }}
 <body>
+  <button type="button" class="theme-toggle" id="theme-toggle" title="Переключить тему" aria-label="Переключить тему" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
   <div class="site-wrapper">
     {{ partial "sidebar.html" . }}
     <div class="main-content">
@@ -24,11 +28,34 @@
         <li><span>Главная</span><kbd>g</kbd> <kbd>h</kbd></li>
         <li><span>Помощь</span><kbd>?</kbd></li>
         <li><span>Закрыть</span><kbd>esc</kbd></li>
+        <li><span>Тема</span><kbd>t</kbd></li>
       </ul>
     </div>
   </div>
 
   <button class="back-to-top" id="back-to-top" title="cd ..">↑ cd ..</button>
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      function mode() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+      function render() { btn.setAttribute('aria-pressed', String(mode() === 'dark')); }
+      function toggle() {
+        var next = mode() === 'dark' ? 'light' : 'dark';
+        if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        else document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        render();
+      }
+      btn.addEventListener('click', toggle);
+      document.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        var t = e.target;
+        if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable) return;
+        if (e.key === 't' || e.key === 'е') toggle();
+      });
+      render();
+    })();
+  </script>
   {{ $js := resources.Get "js/main.js" | minify | fingerprint }}
   <script src="{{ $js.RelPermalink }}"></script>
 </body>
