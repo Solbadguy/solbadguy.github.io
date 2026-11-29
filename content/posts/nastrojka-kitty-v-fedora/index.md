@@ -5,7 +5,7 @@ summary: ""
 categories: [linux]
 tags: [linux", "kitty", "kde", "wayland", "zsh", "workflow]
 draft: false
-description: "Практический опыт перехода с Yakuake на Kitty в KDE Plasma 6 (Wayland). Настройка сплитов, восстановление рабочей среды из 14 панелей, интеграция с KWin и решение проблем с ZLE."
+
 ---
 ![kitty](kitty_post.jpg)
 
