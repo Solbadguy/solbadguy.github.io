@@ -1,16 +1,39 @@
-{{ $related := .Site.RegularPages.Related . | first 3 }}
-{{ if gt (len $related) 0 }}
+{{- $current := . -}}
+{{- $pageRaw := default (slice) .Params.tags -}}
+{{- if ge (len $pageRaw) 2 -}}
+  {{- $pageTags := slice -}}
+  {{- range $t := $pageRaw -}}
+    {{- $pageTags = $pageTags | append (lower $t) -}}
+  {{- end -}}
+  {{- $scored := slice -}}
+  {{- range $post := where .Site.RegularPages "Section" "posts" -}}
+    {{- $postRaw := default (slice) $post.Params.tags -}}
+    {{- if and (ne $post $current) (ge (len $postRaw) 2) -}}
+      {{- $postTags := slice -}}
+      {{- range $t := $postRaw -}}
+        {{- $postTags = $postTags | append (lower $t) -}}
+      {{- end -}}
+      {{- $common := intersect $pageTags $postTags -}}
+      {{- if ge (len $common) 2 -}}
+        {{- $scored = $scored | append (dict "post" $post "score" (len $common)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $related := first 3 (sort $scored "score" "desc") -}}
+  {{- if $related }}
 <section class="related">
   <div class="related-title">Похожие посты</div>
   <ul class="related-list">
-    {{ range $related }}
-      <li>
-        <a href="{{ .Permalink }}">
-          <div class="date">{{ partial "date-ru.html" (dict "date" .Date "year" true) }}</div>
-          <div class="title">{{ .Title }}</div>
-        </a>
-      </li>
-    {{ end }}
+    {{- range $related }}
+    {{- $post := .post }}
+    <li>
+      <a href="{{ $post.Permalink }}">
+        <div class="date">{{ partial "date-ru.html" (dict "date" $post.Date "year" true) }}</div>
+        <div class="title">{{ $post.Title }}</div>
+      </a>
+    </li>
+    {{- end }}
   </ul>
 </section>
-{{ end }}
+  {{- end }}
+{{- end -}}

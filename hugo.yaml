@@ -18,6 +18,24 @@ params:
   description: "Личный блог  — заметки по Linux, DevOps, мониторингу  и инфраструктуре."
   keywords: ["блог", "linux", "it", "администрирование", "мониторинг"]
   images: ["images/og-image.png"]
+  role: "Linux Engineer / Observability Engineer"
+  tagline: "Наблюдаю за системами, пока они наблюдают за инфрой. Уже 15 лет делаю Linux предсказуемым, а алерты - осмысленными. Верю, что хороший мониторинг - это когда ты узнаёшь о проблеме раньше пользователей."
+  privacy: "/privacy/"
+  social:
+    - name: "GitHub"
+      url: "https://github.com/solbadguy"
+      icon: "github"
+    - name: "Docker Hub"
+      url: "https://hub.docker.com/u/solbadguy"
+      icon: "docker"
+    - name: "Telegram"
+      url: "https://t.me/solbadguy"
+      icon: "telegram"
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
 
 menu:
   main:

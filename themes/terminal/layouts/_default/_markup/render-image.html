@@ -1,0 +1,10 @@
+{{- $dest := .Destination -}}
+{{- $src := $dest -}}
+{{- $isExternal := or (hasPrefix $dest "http://") (hasPrefix $dest "https://") (hasPrefix $dest "/") (hasPrefix $dest "data:") -}}
+{{- if not $isExternal -}}
+  {{- $res := .Page.Resources.GetMatch $dest -}}
+  {{- if $res -}}{{- $src = $res.RelPermalink -}}{{- else -}}{{- $src = $dest | relURL -}}{{- end -}}
+{{- else if hasPrefix $dest "/" -}}
+  {{- $src = $dest | relURL -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .Text }}" {{ with .Title }}title="{{ . }}"{{ end }} loading="lazy" decoding="async">

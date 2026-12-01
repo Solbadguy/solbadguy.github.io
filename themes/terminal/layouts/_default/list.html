@@ -2,10 +2,10 @@
   {{ partial "breadcrumbs.html" . }}
   <div class="terminal">
     <div class="terminal-body">
-      <h1 style="font-family: var(--font-mono); margin-bottom: 1.5rem; color: var(--fg);">
-        <span style="color: var(--fg-subtle);">$ </span>{{ .Title }}
+      <h1 class="terminal-heading terminal-heading--subtle">
+        <span class="prompt">$ </span>{{ .Title }}
       </h1>
-      {{ with .Content }}<div style="margin-bottom: 1.5rem; color: var(--fg-muted);">{{ . }}</div>{{ end }}
+      {{ with .Content }}<div class="terminal-intro">{{ . }}</div>{{ end }}
       <ul class="post-list">
         {{ range .Pages }}
           <li class="post-item">

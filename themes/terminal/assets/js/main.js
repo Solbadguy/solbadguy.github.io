@@ -1,15 +1,18 @@
+// ============ REDUCED MOTION ============
+const REDUCE_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
 // ============ TYPEWRITER ============
 function initTypewriter() {
   const el = document.getElementById('typewriter-output');
   if (!el) return;
-  
+
   const linesData = el.getAttribute('data-lines');
   if (!linesData) return;
 
   let lines = [];
   try { lines = JSON.parse(linesData); } catch (e) { return; }
 
-  if (sessionStorage.getItem('typewriter-seen') === 'true') {
+  if (REDUCE_MOTION || sessionStorage.getItem('typewriter-seen') === 'true') {
     el.innerHTML = lines.map(l => `<div class="manifest-line"><span class="${l.cls || ''}">${l.text}</span></div>`).join('');
     return;
   }
@@ -158,18 +161,30 @@ async function initSearch() {
 function initReadingProgress() {
   const bar = document.getElementById('progress-bar');
   if (!bar) return;
-  window.addEventListener('scroll', () => {
+  let ticking = false;
+  const update = () => {
     const h = document.documentElement;
-    bar.style.width = ((h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100) + '%';
-  });
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
 }
 
 // ============ BACK TO TOP ============
 function initBackToTop() {
   const btn = document.getElementById('back-to-top');
   if (!btn) return;
-  window.addEventListener('scroll', () => btn.classList.toggle('visible', window.scrollY > 400));
-  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { btn.classList.toggle('visible', window.scrollY > 400); ticking = false; });
+  }, { passive: true });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: REDUCE_MOTION ? 'auto' : 'smooth' }));
 }
 
 // ============ ЖИВОЙ UPTIME ============
@@ -235,8 +250,8 @@ function initNeofetchDebian() {
   // Очищаем sessionStorage для отладки, если хотите видеть анимацию каждый раз:
   // sessionStorage.removeItem('neofetch-debian-seen'); 
 
-  if (sessionStorage.getItem('neofetch-debian-seen') === 'true') {
-    // Если уже видели, рендерим сразу
+  if (REDUCE_MOTION || sessionStorage.getItem('neofetch-debian-seen') === 'true') {
+    // Если уже видели или пользователь просит меньше движения — рендерим сразу
     const debianArt = getDebianArt();
     container.innerHTML = debianArt.map(line => `<div class="debian-art">${line}</div>`).join('');
     return;

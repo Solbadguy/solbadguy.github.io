@@ -1,9 +1,9 @@
-<div id="search-overlay" class="search-overlay" role="dialog" aria-modal="true">
+<div id="search-overlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
   <div class="search-modal">
     <div class="search-header">
-      <span class="prompt">❯</span>
-      <span>grep -r</span>
-      <input id="search-input" class="search-input" type="text" placeholder="введите запрос..." autocomplete="off">
+      <span class="prompt" aria-hidden="true">❯</span>
+      <span aria-hidden="true">grep -r</span>
+      <input id="search-input" class="search-input" type="text" placeholder="введите запрос..." autocomplete="off" aria-label="Строка поиска">
     </div>
     <div id="search-results" class="search-results"></div>
     <div class="search-hint">
